@@ -1,0 +1,100 @@
+version = 1
+revision = 2
+requires-python = ">=3.12"
+resolution-markers = [
+    "sys_platform == 'darwin'",
+    "platform_machine == 'aarch64' and sys_platform == 'linux'",
+    "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
+]
+
+[[package]]
+name = "bar"
+version = "0.1.0"
+source = { registry = "../wheelhouse" }
+dependencies = [
+    { name = "foo" },
+]
+wheels = [
+    { path = "bar-0.1.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "external-package"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "bar" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "bar", specifier = "==0.1.0", index = "file:///Users/eric/Downloads/uv-pex-example/wheelhouse" }]
+
+[[package]]
+name = "foo"
+version = "0.1.0"
+source = { registry = "../wheelhouse" }
+dependencies = [
+    { name = "opencv-python" },
+    { name = "rich" },
+]
+wheels = [
+    { path = "foo-0.1.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "markdown-it-py"
+version = "3.0.0"
+source = { registry = "../wheelhouse" }
+dependencies = [
+    { name = "mdurl" },
+]
+wheels = [
+    { path = "markdown_it_py-3.0.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "mdurl"
+version = "0.1.2"
+source = { registry = "../wheelhouse" }
+wheels = [
+    { path = "mdurl-0.1.2-py3-none-any.whl" },
+]
+
+[[package]]
+name = "numpy"
+version = "2.3.1"
+source = { registry = "../wheelhouse" }
+wheels = [
+    { path = "numpy-2.3.1-cp312-cp312-macosx_14_0_arm64.whl" },
+]
+
+[[package]]
+name = "opencv-python"
+version = "4.11.0.86"
+source = { registry = "../wheelhouse" }
+dependencies = [
+    { name = "numpy" },
+]
+wheels = [
+    { path = "opencv_python-4.11.0.86-cp37-abi3-macosx_13_0_arm64.whl" },
+]
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+source = { registry = "../wheelhouse" }
+wheels = [
+    { path = "pygments-2.19.2-py3-none-any.whl" },
+]
+
+[[package]]
+name = "rich"
+version = "14.0.0"
+source = { registry = "../wheelhouse" }
+dependencies = [
+    { name = "markdown-it-py" },
+    { name = "pygments" },
+]
+wheels = [
+    { path = "rich-14.0.0-py3-none-any.whl" },
+]

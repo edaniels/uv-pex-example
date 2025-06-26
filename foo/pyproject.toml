@@ -1,0 +1,27 @@
+[project]
+name = "foo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Eric Daniels", email = "eric@erdaniels.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "rich",
+]
+
+[project.scripts]
+foo = "foo:main"
+
+# https://github.com/astral-sh/uv/issues/5190
+#   - UV does not yet support locking dependencies used for building
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "basedpyright",
+]
+

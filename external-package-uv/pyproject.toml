@@ -1,0 +1,25 @@
+[project]
+name = "external-package"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Eric Daniels", email = "eric@erdaniels.com" }
+]
+requires-python = ">=3.12"
+dependencies = ["bar==0.1.0"]
+
+[tool.uv.sources]
+bar = { index = "local" }
+
+[[tool.uv.index]]
+name = "local"
+url = "../wheelhouse"
+format = "flat"
+
+[project.scripts]
+external-package = "external_package:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,22 @@
+[project]
+name = "uvicorn-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Eric Daniels", email = "eric@erdaniels.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "uvicorn[standard]>=0.34.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "basedpyright",
+]
+
