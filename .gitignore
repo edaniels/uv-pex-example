@@ -9,3 +9,5 @@ wheelhouse/
 
 # Virtual environments
 .venv
+
+.DS_Store
