@@ -100,7 +100,7 @@ build-pex-native target module module_args bundle-python bundle-arg:
     @echo 'Built pex {{ dist_dir }}/{{ module }}.pex'
 
 build-pex-docker target module module_args bundle-python bundle-arg:
-    @echo 'Building wheel for {{ target }} -m {{ module }} on docker (bundle-python={{ bundle-python }})'
-    docker run --platform {{ docker_platform }} --rm -v `pwd`:/io ghcr.io/astral-sh/uv:debian /io/etc/just-run-on-linux.sh just build-pex {{ target }} {{ module }} native {{ bundle-python }}
+    @echo 'Building pex for {{ target }} {{ module }} on docker (bundle-python={{ bundle-python }})'
+    docker run --platform {{ docker_platform }} --rm -v `pwd`:/io ghcr.io/astral-sh/uv:debian /io/etc/just-run-on-linux.sh just build-pex-native {{ target }} {{ module }} "{{ module_args }}" {{ bundle-python }} "{{ bundle-arg }}"
     @if [ '{{ bundle-python }}' != 'no' ]; then echo '--Built bundled pex {{ dist_dir }}/{{ module }}'; fi
     @echo '--Built pex {{ dist_dir }}/{{ module }}.pex'
