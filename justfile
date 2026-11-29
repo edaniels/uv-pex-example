@@ -1,6 +1,6 @@
-set positional-arguments := true
-set unstable := true
-set allow-duplicate-variables := true
+set positional-arguments
+set unstable
+set allow-duplicate-variables
 
 os_arch := os() + '_' + arch()
 build_dir := absolute_path('build' / os_arch)
