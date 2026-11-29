@@ -34,4 +34,4 @@ uv sync # get a python venv set up for the following installs
 uvx pipx install rust-just
 export PATH=/root/.local/bin:$PATH
 
-$@
+"$@"
